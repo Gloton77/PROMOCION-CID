@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciencias de la Información Documental</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:#eef2ef;
+  color:#102820;
+}
+
+.poster{
+  max-width:1100px;
+  margin:20px auto;
+  background:#fff;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 20px 45px rgba(0,0,0,.25);
+}
+
+/* ENCABEZADO */
+.header{
+  background:linear-gradient(135deg,#003d2b,#071d36);
+  color:white;
+  padding:25px 45px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+}
+
+.logo-box{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.logo-box img{
+  width:90px;
+  height:auto;
+  object-fit:contain;
+  mix-blend-mode:multiply;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));
+}
+
+.logo-text h2{
+  font-size:34px;
+  letter-spacing:1px;
+}
+
+.logo-text p{
+  font-size:17px;
+  color:#dce8df;
+}
+
+.facultad{
+  text-align:right;
+  font-size:25px;
+  font-weight:bold;
+  color:#fff;
+}
+
+.facultad span{
+  display:block;
+  color:#d8a72e;
+  font-size:20px;
+}
+
+/* HERO */
+.hero{
+  background:
+  linear-gradient(90deg,rgba(0,36,28,.95),rgba(0,49,75,.78)),
+  radial-gradient(circle at right,#0987a0 0,#061b2d 45%,#001d18 100%);
+  color:white;
+  padding:55px 50px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:35px;
+  align-items:center;
+}
+
+.hero small{
+  color:#d8a72e;
+  font-size:26px;
+  font-weight:bold;
+}
+
+.hero h1{
+  font-size:58px;
+  line-height:1.02;
+  margin:15px 0;
+}
+
+.hero h1 span{
+  color:#9ccd3b;
+}
+
+.hero p{
+  font-size:21px;
+  line-height:1.5;
+  max-width:540px;
+}
+
+.hero-visual{
+  border:1px solid rgba(73,224,255,.6);
+  border-radius:28px;
+  padding:28px;
+  background:rgba(0,20,36,.55);
+}
+
+.tech-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.tech-card{
+  border:1px solid #33d6ff;
+  border-radius:18px;
+  padding:18px;
+  text-align:center;
+  background:rgba(0,76,94,.35);
+  box-shadow:0 0 18px rgba(35,214,255,.25);
+}
+
+.tech-card .icon{
+  font-size:38px;
+  margin-bottom:10px;
+}
+
+.tech-card h3{
+  font-size:17px;
+  color:#fff;
+}
+
+/* EJES */
+.ejes{
+  background:#052f28;
+  color:white;
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:0;
+  padding:28px 25px;
+  border-top:4px solid #d8a72e;
+  border-bottom:4px solid #d8a72e;
+}
+
+.eje{
+  padding:15px;
+  text-align:center;
+  border-right:1px solid rgba(255,255,255,.25);
+}
+
+.eje:last-child{
+  border-right:none;
+}
+
+.eje .icon{
+  font-size:40px;
+  margin-bottom:12px;
+}
+
+.eje h3{
+  font-size:17px;
+  margin-bottom:8px;
+  color:#f6f6f6;
+}
+
+.eje p{
+  font-size:14px;
+  line-height:1.35;
+  color:#dce8df;
+}
+
+/* BLOQUES */
+.content{
+  padding:40px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.block{
+  background:#f7f8f3;
+  border-radius:22px;
+  padding:28px;
+  border:1px solid #d7dfd4;
+}
+
+.block h2{
+  font-size:25px;
+  margin-bottom:20px;
+  color:#006341;
+}
+
+.block:nth-child(2) h2{
+  color:#004d8f;
+}
+
+.block:nth-child(3) h2{
+  color:#5b2a86;
+}
+
+.block ul{
+  list-style:none;
+}
+
+.block li{
+  margin-bottom:16px;
+  font-size:16px;
+  line-height:1.35;
+  padding-left:30px;
+  position:relative;
+}
+
+.block li::before{
+  content:"✓";
+  position:absolute;
+  left:0;
+  top:0;
+  color:#006341;
+  font-weight:bold;
+}
+
+/* FRASE */
+.banner{
+  background:linear-gradient(90deg,#062b22,#09233f);
+  color:white;
+  padding:35px 50px;
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  gap:20px;
+  align-items:center;
+}
+
+.banner h2{
+  font-size:31px;
+  line-height:1.25;
+}
+
+.banner span{
+  color:#9ccd3b;
+}
+
+.flow{
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  font-size:34px;
+}
+
+.flow div{
+  text-align:center;
+}
+
+.flow small{
+  display:block;
+  font-size:13px;
+  color:#dce8df;
+  margin-top:8px;
+}
+
+/* PIE */
+.footer{
+  background:#f6f6f1;
+  padding:30px 45px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:20px;
+  align-items:center;
+}
+
+.qr{
+  width:100px;
+  height:100px;
+  background:
+    linear-gradient(90deg,#111 10px,transparent 10px),
+    linear-gradient(#111 10px,transparent 10px);
+  background-size:20px 20px;
+  border:8px solid white;
+  outline:2px solid #006341;
+}
+
+.footer h3{
+  color:#006341;
+  margin-bottom:8px;
+}
+
+.social{
+  text-align:center;
+  font-size:18px;
+}
+
+.slogan{
+  text-align:right;
+  font-size:28px;
+  font-style:italic;
+  color:#006341;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .header,
+  .hero,
+  .banner,
+  .footer{
+    grid-template-columns:1fr;
+    display:block;
+    text-align:center;
+  }
+
+  .logo-box{
+    justify-content:center;
+    margin-bottom:20px;
+  }
+
+  .facultad{
+    text-align:center;
+  }
+
+  .hero h1{
+    font-size:42px;
+  }
+
+  .hero p{
+    margin:auto;
+  }
+
+  .hero-visual{
+    margin-top:30px;
+  }
+
+  .ejes{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .content{
+    grid-template-columns:1fr;
+  }
+
+  .slogan{
+    text-align:center;
+    margin-top:20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="poster">
+
+  <header class="header">
+    <div class="logo-box">
+      <img src="logo-uaemex.png" alt="Logo UAEMéx">
+      <div class="logo-text">
+        <h2>UAEMéx</h2>
+        <p>Universidad Autónoma del Estado de México</p>
+      </div>
+    </div>
+
+    <div class="facultad">
+      Facultad de Humanidades
+      <span>UAEMéx</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <small>ESTUDIA</small>
+      <h1>CIENCIAS DE LA <span>INFORMACIÓN</span> DOCUMENTAL</h1>
+      <p>
+        La carrera donde convergen la información, la tecnología y el conocimiento.
+        Formamos profesionales capaces de organizar, gestionar, analizar y transformar
+        la información para generar soluciones innovadoras en la sociedad digital.
+      </p>
+    </div>
+
+    <div class="hero-visual">
+      <div class="tech-grid">
+        <div class="tech-card">
+          <div class="icon">🤖</div>
+          <h3>Inteligencia Artificial</h3>
+        </div>
+        <div class="tech-card">
+          <div class="icon">📊</div>
+          <h3>Ciencia de Datos</h3>
+        </div>
+        <div class="tech-card">
+          <div class="icon">☁️</div>
+          <h3>Transformación Digital</h3>
+        </div>
+        <div class="tech-card">
+          <div class="icon">🏛️</div>
+          <h3>Patrimonio Digital</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ejes">
+    <div class="eje">
+      <div class="icon">🤖</div>
+      <h3>Inteligencia Artificial</h3>
+      <p>Organización, recuperación y análisis de información.</p>
+    </div>
+
+    <div class="eje">
+      <div class="icon">📊</div>
+      <h3>Ciencia de Datos</h3>
+      <p>Datos convertidos en conocimiento para decidir mejor.</p>
+    </div>
+
+    <div class="eje">
+      <div class="icon">💻</div>
+      <h3>Transformación Digital</h3>
+      <p>Diseño de servicios, procesos y soluciones innovadoras.</p>
+    </div>
+
+    <div class="eje">
+      <div class="icon">🏛️</div>
+      <h3>Patrimonio Digital</h3>
+      <p>Preservación y difusión de la memoria documental.</p>
+    </div>
+
+    <div class="eje">
+      <div class="icon">🔗</div>
+      <h3>Linked Open Data</h3>
+      <p>Metadatos, información abierta y redes de conocimiento.</p>
+    </div>
+
+    <div class="eje">
+      <div class="icon">🗂️</div>
+      <h3>Repositorios Digitales</h3>
+      <p>Gestión de colecciones digitales y acceso abierto.</p>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="block">
+      <h2>¿Qué aprenderás?</h2>
+      <ul>
+        <li>Inteligencia Artificial y Machine Learning.</li>
+        <li>Gestión, análisis y visualización de datos.</li>
+        <li>Sistemas de información y metadatos.</li>
+        <li>Bibliotecas, archivos y repositorios digitales.</li>
+        <li>Preservación digital a largo plazo.</li>
+        <li>Ética de la información y gobernanza de datos.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>¿Dónde podrás trabajar?</h2>
+      <ul>
+        <li>Instituciones gubernamentales.</li>
+        <li>Empresas y organizaciones privadas.</li>
+        <li>Bibliotecas y centros de información.</li>
+        <li>Archivos históricos y administrativos.</li>
+        <li>Museos y centros culturales.</li>
+        <li>Repositorios digitales y proyectos de investigación.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>¿Por qué elegir la UAEMéx?</h2>
+      <ul>
+        <li>Formación humanística y tecnológica de vanguardia.</li>
+        <li>Vinculación con tendencias y tecnologías emergentes.</li>
+        <li>Competencias en información, datos y conocimiento.</li>
+        <li>Preparación para los retos de la inteligencia artificial.</li>
+        <li>Compromiso con la sociedad y el desarrollo sostenible.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="banner">
+    <h2>
+      Del dato al conocimiento:<br>
+      profesionales que <span>transforman la información</span>
+      para la sociedad digital.
+    </h2>
+
+    <div class="flow">
+      <div>🗄️<small>Datos</small></div>
+      <div>➡️</div>
+      <div>📄<small>Información</small></div>
+      <div>➡️</div>
+      <div>🧠<small>Conocimiento</small></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <div class="qr"></div>
+      <h3>Conoce más</h3>
+      <p>Escanea el código y descubre todo sobre nuestra licenciatura.</p>
+    </div>
+
+    <div class="social">
+      <p>📘 📷 ▶️ 🌐</p>
+      <p>@HumanidadesUAEMex</p>
+      <p>humanidades.uaemex.mx</p>
+    </div>
+
+    <div class="slogan">
+      Tu pasión por la información<br>
+      puede cambiar el mundo.
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
